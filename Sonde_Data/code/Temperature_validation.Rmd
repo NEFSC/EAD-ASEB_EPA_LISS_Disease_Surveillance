@@ -10,8 +10,8 @@ IMPORTANT:  HOBO at fence creek lost in ice/blizzard - end of 01/26 and beginnin
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
-#knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
+#knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
+knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
 #knitr::opts_knit$set(root.dir = 'C:/Users/sarina.dery/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
 ```
 
@@ -598,7 +598,7 @@ print(GOLD_bland_alt)
 dev.off()
 
 
-ggplot(bland_altman_data,
+ggplot(GOLD_bland_altman_data,
        aes(x = Average,
            y = Difference)) +
   geom_point(alpha = 0.2) +
