@@ -4,11 +4,8 @@ author: "Kyra Lenderman"
 date: "2025-10-23"
 output: html_document
 ---
-Updated last on 11/12/2026 by M. Kachmar
+Updated last on 12/3/2026 by M. Kachmar
 
-started uploading completed scoring documents for masterfile
-creating graphs for weighted prevalence and prevalence % for all sites
-created  graphs for nematopsis and ciliates (T and F variables) for all sites
 
 note:
 date read does not show up nor ciliates T/F for most sets
@@ -179,7 +176,8 @@ ggplot(data=d_wp_summary, aes(x=Date_collected, y=Weighted_prevalence, color=Sit
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
   labs(title="Weighted Prevalence of Dermo infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
-  theme(axis.text=element_text(size=12)) + facet_wrap(~ year, scales = "fixed", ncol=1,)+ scale_x_date(
+  theme(axis.text=element_text(size=12)) + #facet_wrap(~ year, scales = "fixed", ncol=1,)+ 
+  scale_x_date(
   date_breaks = "1 month",
   date_labels = "%b/%Y")#scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
 
@@ -198,7 +196,8 @@ ggplot(data=msx_wp_summary, aes(x=Date_collected, y=Weighted_prevalence, color=S
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
   labs(title="Weighted Prevalence of MSX infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
-  theme(axis.text=element_text(size=12)) + facet_wrap(~ year, scales = "fixed", ncol=1,)+ scale_x_date(
+  theme(axis.text=element_text(size=12)) + #facet_wrap(~ year, scales = "fixed", ncol=1,)+ 
+  scale_x_date(
   date_breaks = "1 month",
   date_labels = "%b/%Y")#scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
 
