@@ -2320,7 +2320,7 @@ GOLD_pH_plot <- GOLD_pH %>% na.omit() %>%
               ggtitle("pH 2026") +
               labs(x = "Time", y = "pH") +
               theme_classic() +
-              theme(legend.position = "none", axis.text.y= element_text(size= 25), axis.text.x = element_text(size = 15))+ylim(6,9) +scale_x_datetime(breaks="1 month", date_labels = "%B")    #+ geom_hline(yintercept = 7.5, color = "red", linetype = "solid", size = 1)
+              theme(legend.position = "none", axis.text.y= element_text(size= 25), axis.text.x = element_text(size = 15))+ylim(6,9) +scale_x_datetime(breaks="1 month", date_labels = "%B")    + geom_hline(yintercept = 7.5, color = "red", linetype = "solid", size = 1)
 
 
 
@@ -2392,12 +2392,11 @@ GOLD_Salinity_plot <- GOLD_Salinity %>% na.omit() %>%
                                 ymax=(mean)+(se)), 
                             width=0,position=position_dodge(.4)) +
               facet_grid(rows = vars(Site)) + # , scales = "free_y" - if you wnat different y axis labels
-              ggtitle("Salinity 2025") +
+              ggtitle("Salinity 2026") +
               labs(x = "Time", y = "Salinity") +
               theme_classic() +
               theme(legend.position = "none", axis.text= element_text(size= 15))+
-              scale_y_continuous(breaks = seq(0,30, by = 2))+  
-  geom_hline(yintercept = 12, color = "red", linetype = "solid", size = 1)+ylim(20,30)+scale_x_datetime(breaks="1 month", date_labels = "%B")
+              scale_y_continuous(breaks = seq(0,30, by = 2))+ geom_hline(yintercept = 12, color = "red", linetype = "solid", size = 1)+ylim(20,30)+scale_x_datetime(breaks="1 month", date_labels = "%B")
 
 GOLD_Salinity_plot
 
@@ -2859,7 +2858,7 @@ GOLD_DAILY_DO_2026 <- GOLD_DO_avg %>%
 
 GOLD_DAILY_DO_2026
 
-pdf(paste0(path="/raw_plots/Site_specific_plots/GOLD_daily_DO_2026.pdf"), height = 7, width = 14)
+pdf(paste0(path="output/raw_plots/Site_specific_plots/GOLD_daily_DO_2026.pdf"), height = 7, width = 14)
 print(GOLD_DAILY_DO_2026)
 
 # Monthly mean temperatures GOLD
