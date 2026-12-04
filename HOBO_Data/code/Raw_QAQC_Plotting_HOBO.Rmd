@@ -6,9 +6,8 @@ output: html_document
 
 ---
 
-Last updated: 8/28/26 M.Kachmar
-- cleaned up code and removed outliers from data
--created masterfiles 
+Last updated: 12/3/26 M.Kachmar
+
 
 
 IMPORTANT:  HOBO at fence creek lost in ice/blizzard - end of 01/26 and beginning of 02/26 data lost
