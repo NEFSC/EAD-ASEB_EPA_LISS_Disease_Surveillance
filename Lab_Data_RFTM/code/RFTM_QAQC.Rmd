@@ -6,17 +6,17 @@ output: html_document
 
 description: This R code is used to import and summarize RFTM (Rays Fluid Thioglycollate Medium) intensity scoring from the LISS Oyster Health Project's monthly sampling at Ash Creek and Fence Creek intertidal sites in Connecticut and Goldstar beach and Laurel Hollow subtidal sites on Long Island, NY. The scale used to score intensity for individuals is the Mackins Scale (citation). This score can be used to calculate prevalence, weighted prevalence and intensity across the population. This code also includes preliminary statistical analysis. 
 ---
-QAQC Last updated 11/9/2026 by K. Lenderman
+QAQC Last updated 12/7/2026 by K. Lenderman
  - reviewed data
- - Accuracy %: 84.6%
+ - Accuracy %: 84.7%
  
 preliminary stats added 1/23/26 by M. Kachmar
 -started with kruskal-wallis tests and glmm to compare all data and at individual sites
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
-#knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
+#knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
+knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
 #knitr::opts_knit$set(root.dir = 'C:/Users/sarina.dery/Documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Sarina's
 ```
 
@@ -850,7 +850,7 @@ ggplot(data=df_GOLD_prevalence, aes(x=month, y=prevalence_precentage)) +
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
   labs(title="Prevalence", x ="Month", y = "Prevalence precent")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
-  theme(axis.text=element_text(size=12))+ facet_wrap(~ year, scales = "fixed", ncol=2) + scale_x_discrete(limits = month.abb,drop = FALSE)
+  theme(axis.text=element_text(size=12))+ facet_wrap(~ year, scales = "free", ncol=1)
 
 #Intensity index
 ggplot(data=df_GOLD_intensity, aes(x=month, y=intensity)) +
@@ -869,13 +869,14 @@ ggplot(data=df_GOLD_proportions, aes(x=month, y= Proportion, fill=intensity_bin)
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
   labs(title="Proportion of Intensity scores of Dermo infection at Gold Star", x ="month", y = "Proportion", fill = "Intensity Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
   theme(axis.text=element_text(size=12))+
-   scale_x_continuous( breaks = seq(4,12, by =1), expand = expansion(add = 1) )+
-  facet_wrap(~year, ncol = 2)+
-scale_fill_brewer(palette = "YlOrBr") 
+   scale_fill_brewer() +
+   scale_x_continuous( breaks = seq(4,12, by =1) )+
+  facet_wrap(~year)
 
 #Intensity proportion
+GOLD_proportion <- intensity_proportions_2%>% filter(site == "GOLD")
 
-ggplot(data=df_GOLD_proportions, aes(x=date_collected, y= Proportion, fill=intensity_bin)) +
+ggplot(data=GOLD_proportion, aes(x=date_collected, y= Proportion, fill=intensity_bin)) +
   geom_bar(width = 15, stat="identity", position = "fill",colour = "black")+  
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+

@@ -1,0 +1,31 @@
+Sample_ID,Date_collected,Site,Lab_sample,Date_read1,reader1,Sex1,Stage1,Duplicate_read,Date_read2,reader2,Sex2,Stage2,Notes,Sex_final,Stage_final
+1225ASHC_01,12-09-2025,ASHC,1,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,or developing - a lot of eggs present- SD,Female,7_Reabsorbing
+1225ASHC_02,12-09-2025,ASHC,2,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,or developing - a lot of eggs present- SD,ND,7_Reabsorbing
+1225ASHC_03,12-09-2025,ASHC,3,04-24-2026,Sarina Dery,Male,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,or developing- SD,ND,7_Reabsorbing
+1225ASHC_04,12-09-2025,ASHC,4,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,,ND,7_Reabsorbing
+1225ASHC_05,12-09-2025,ASHC,5,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,or developing- SD,ND,2_Developing
+1225ASHC_06,12-09-2025,ASHC,6,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_07,12-09-2025,ASHC,7,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_08,12-09-2025,ASHC,8,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,or developing - a lot of eggs present- SD,Female,7_Reabsorbing
+1225ASHC_09,12-09-2025,ASHC,9,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_10,12-09-2025,ASHC,10,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_11,12-09-2025,ASHC,11,04-24-2026,Sarina Dery,Male,2_Developing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,or reabsorbing - SD,Male,2_Developing
+1225ASHC_12,12-09-2025,ASHC,12,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_13,12-09-2025,ASHC,13,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_14,12-09-2025,ASHC,14,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,,ND,2_Developing
+1225ASHC_15,12-09-2025,ASHC,15,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_16,12-09-2025,ASHC,16,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_17,12-09-2025,ASHC,17,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_18,12-09-2025,ASHC,18,04-24-2026,Sarina Dery,Male,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_19,12-09-2025,ASHC,19,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,or developing - a lot of eggs present- SD,Female,7_Reabsorbing
+1225ASHC_20,12-09-2025,ASHC,20,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_21,12-09-2025,ASHC,21,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_22,12-09-2025,ASHC,22,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_23,12-09-2025,ASHC,23,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_24,12-09-2025,ASHC,24,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_25,12-09-2025,ASHC,25,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_26,12-09-2025,ASHC,26,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_27,12-09-2025,ASHC,27,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,Female,7_Reabsorbing,,Female,7_Reabsorbing
+1225ASHC_28,12-09-2025,ASHC,28,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
+1225ASHC_29,12-09-2025,ASHC,29,04-24-2026,Sarina Dery,Female,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,2_Developing,,ND,2_Developing
+1225ASHC_30,12-09-2025,ASHC,30,04-24-2026,Sarina Dery,ND,7_Reabsorbing,TRUE,08-31-2026,Kyra Lenderman,ND,7_Reabsorbing,,ND,7_Reabsorbing
