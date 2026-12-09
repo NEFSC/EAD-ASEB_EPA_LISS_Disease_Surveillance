@@ -453,6 +453,37 @@ ggplot(data=d_prevalence_summary_GOLD, aes(x=Date, y=prevalence_precentage)) +
   theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "free", ncol=1) + scale_x_date(
   date_breaks = "1 month",
   date_labels = "%b/%Y")#+ scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
+
+d_wp_summary_GOLD <- d_wp_summary %>% filter(Site == "GOLD") %>% filter(Year == "2023")
+d_qpcr_gold<-ggplot(data=d_wp_summary_GOLD, aes(x=Month, y=Weighted_prevalence, color=Site)) +
+  geom_point()+  
+  geom_line(aes(group = Site))+
+   theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
+  labs(title="A) Dermo infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "fixed", ncol=1,)+ scale_x_continuous(
+  breaks = 1:12,
+  labels = function(x) month.abb[x]) +
+  scale_y_continuous(limits = c(0,5), breaks = seq(0,5, by = 1) )#scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
+
+msx_wp_summary_GOLD <- msx_wp_summary %>%filter(Site == "GOLD") %>% filter(Year == "2023")
+
+msx_qpcr_gold<- ggplot(data=msx_wp_summary_GOLD, aes(x=Month, y=Weighted_prevalence, color=Site)) +
+  geom_point()+  
+  geom_line(aes(group = Site))+
+   theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
+  labs(title="B) MSX infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "fixed", ncol=1,)+ scale_x_continuous(
+  breaks = 1:12,
+  labels = function(x) month.abb[x]) + scale_y_continuous(limits = c(0,3), breaks = seq(0,3, by = 1)) #scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
+
+library(patchwork)
+(d_qpcr_gold|msx_qpcr_gold)+
+  plot_layout(guides = "collect") &
+  theme(legend.position = "")
+   
+
 ```
 
 #Lets compare the RFTM scores to the qPCR. qPCR is more sensitive so we may see slightly inflated scores but I think it is good to check in terms of postive and negative results. RFTM we are also only taking mantle tissue vs qPCR we are taking GGR. What I am looking for is if qPCR is lower than RFTM or is negative and RFTM is positive. 
