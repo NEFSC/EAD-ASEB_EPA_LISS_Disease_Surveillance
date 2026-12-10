@@ -5,7 +5,7 @@ date: "2025-07-09"
 output: html_document
 Description: The purpose of this script is to import, clean up, and summarize Triplex qPCR data for the detection of Dermo, MSX, and SSO to determine prevalence and infection intensity for the LISS Oyster Health Project's monthly sampling at Ash Creek and Fence Creek intertidal sites in Connecticut and Goldstar beach and Laurel Hollow subtidal sites on Long Island, NY. Infection intensity will be reported as copies/ng. This data will then be cross validated with RFTM and Histology data. 
 
-Last updated:11/24/26 by Mariah kachmar
+Last updated:12/10/26 by Mariah kachmar
 
 - working on inputting files & a QAQC routine
 
@@ -169,8 +169,12 @@ nrow(data_all) - nrow(data_all_clean)
 #file to keep track of samples excluded
 excluded_low_copy <- potential_low_copy %>%
   select(File_Name,Target_dye,Sample_ID,Cq,Cq_10_2) %>%
-  mutate(Exclusion_reason = "Potential 10^1–10^2 copy sample; 10^1 standard failed")
+  mutate(Exclusion_reason = "Potential 10^1–10^2 copy sample; 10^1 standard failed") %>%
+  distinct(Sample_ID, .keep_all = TRUE)
 excluded_low_copy
+
+write.csv(excluded_low_copy, "Lab_Data_qPCR\\outputs/rerun_list_below_10^2copies.csv", row.names=FALSE)
+
 ```
 
 
