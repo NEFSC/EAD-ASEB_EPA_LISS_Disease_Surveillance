@@ -2320,7 +2320,7 @@ GOLD_pH_plot <- GOLD_pH %>% na.omit() %>%
               ggtitle("pH 2026") +
               labs(x = "Time", y = "pH") +
               theme_classic() +
-              theme(legend.position = "none", axis.text.y= element_text(size= 25), axis.text.x = element_text(size = 15))+ylim(6,9) +scale_x_datetime(breaks="1 month", date_labels = "%B")    + geom_hline(yintercept = 7.5, color = "red", linetype = "solid", size = 1)
+              theme(legend.position = "none", axis.text.y= element_text(size= 25), axis.text.x = element_text(size = 15), axis.text = element_text(size = 25))+ylim(6,9) +scale_x_datetime(breaks="1 month", date_labels = "%B")  + geom_hline(yintercept = 7.5, color = "red", linetype = "solid", size = 1)
 
 
 
