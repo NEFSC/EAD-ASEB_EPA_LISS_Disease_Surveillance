@@ -1,4 +1,4 @@
-"","Date Time","Actual Conductivity","Specific Conductivity","Salinity","Resistivity","Density","Total Dissolved Solids","RDO Concentration","RDO Saturation","Oxygen Partial Pressure","Chlorophyll-a Fluorescence","pH","pH mV","ORP","Temperature","Site","Pressure","Depth"
+"","Date.Time","Actual.Conductivity","Specific.Conductivity","Salinity","Resistivity","Density","Total.Dissolved.Solids","RDO.Concentration","RDO.Saturation","Oxygen.Partial.Pressure","Chlorophyll.a.Fluorescence","pH","pH.mV","ORP","Temperature","Site","Pressure","Depth"
 "1","2023-06-14 10:12:00",34283.895,38827.6,24.927092,29.168215,1.0173727,25.23794,8.046785,101.05112,139.87007,0.013413119,7.7159667,-41.031837,150.91339,18.873163,"FENC",NA,NA
 "2","2023-06-14 10:22:00",32733.293,36151.785,23.071829,30.549936,1.0156792,23.498661,8.570244,108.8483,150.40947,0.003416154,7.494082,-28.288364,170.80228,20.049244,"FENC",NA,NA
 "3","2023-06-14 10:32:00",33055.207,35985.062,22.973171,30.25242,1.0154335,23.39029,8.499725,109.28974,150.86314,0.001888865,7.4849305,-27.821064,189.06514,20.737242,"FENC",NA,NA

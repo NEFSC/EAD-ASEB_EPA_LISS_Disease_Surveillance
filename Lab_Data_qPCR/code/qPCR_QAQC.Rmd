@@ -176,32 +176,169 @@ excluded_low_copy
 write.csv(excluded_low_copy, "Lab_Data_qPCR\\outputs/rerun_list_below_10^2copies.csv", row.names=FALSE)
 
 ```
-
-
 ```{r}
 #Percentage of standard deviations >0.5 for qPCR Cq values
-high_cq_sd <- data_all %>% filter(Cq_st_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
-high_cq_sd_list <- data_all %>% filter(Cq_st_dev > 0.5) #creates list of which samples have high sd
-percentage_highsd <- (high_cq_sd/nrow(data_all)) * 100 # determining percentage of samples have high standard deviation
+high_cq_sd <- data_all_clean %>% filter(Cq_st_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
+high_cq_sd_list <- data_all_clean %>% filter(Cq_st_dev > 0.5) #creates list of which samples have high sd
+percentage_highsd <- (high_cq_sd/nrow(data_all_clean)) * 100 # determining percentage of samples have high standard deviation
 percentage_highsd #outputs percentage
 
 
 #Percentage of standard deviations >0.5 for qPCR technical replicate values
-high_sd <- data_all %>% filter(St_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
-high_sd_list <- data_all %>% filter(St_dev > 0.5) #creates list of which samples have high sd
-percentage_highsd <- (high_sd/nrow(data_all)) * 100 # determining percentage of samples have high standard deviation
+high_sd <- data_all_clean %>% filter(St_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
+high_sd_list <- data_all_clean %>% filter(St_dev > 0.5) #creates list of which samples have high sd
+percentage_highsd <- (high_sd/nrow(data_all_clean)) * 100 # determining percentage of samples have high standard deviation
 percentage_highsd #outputs percentage
 
 #Identify which samples have a standard deviation > 0.5 for qPCR technical replicate values
-high_sd_list <- data_all %>% filter(St_dev >0.05) %>% arrange(desc(St_dev))
+high_sd_list <- data_all_clean %>% filter(St_dev >0.05) %>% arrange(desc(St_dev))
 high_sd_list
+```
+
+#Samples with high deviation, amplified below the missing 10^1 need to be rerun, or did not amplify but RFTm was positive. This code pulls in the rerun sample data (exactly like data_all above)
+```{r}
+rerun_files <- list.files(path = "Lab_Data_qPCR/raw_data/rerun_data",pattern = "\\.csv$",full.names = TRUE) %>%
+  # Read each CSV file
+  lapply(function(file_path) {
+    read_csv(file_path,skip = 19,show_col_types = FALSE) %>%
+      # Add filename so we can identify the source file
+      mutate(File_Name = basename(file_path))}) %>% 
+  # Combine all CSV files
+  bind_rows() %>%
+  # Remove rows where there is no sample
+  filter(!is.na(Content), Content != "") %>%
+  # Keep only the columns needed
+  dplyr::select(Fluor,Content, Cq,`Starting Quantity (SQ)`,`Cq Mean`,`Cq Std. Dev`,`SQ Std. Dev`,File_Name) %>%
+  # Rename columns to be more user-friendly
+  dplyr::rename(
+    Target_dye = Fluor,
+    Sample_ID = Content,
+    Concentration = `Starting Quantity (SQ)`,
+    St_dev = `SQ Std. Dev`,
+    Cq_st_dev = `Cq Std. Dev`,
+    Cq_mean = `Cq Mean`) %>%
+  # Add filename to standard IDs
+  mutate(Sample_ID = if_else( str_detect(Sample_ID, "^Std-0[1-8]$"),paste0( tools::file_path_sans_ext(File_Name), "_",Sample_ID),
+      Sample_ID)) %>%
+  # Extract information from Sample_ID
+  mutate(
+    # First 4 characters = month/year
+    Month_year = str_sub(Sample_ID, 1, 4),
+    # Extract site name between month/year and replicate number
+    Site = str_extract(Sample_ID, "(?<=\\d{4})[A-Za-z]+(?=_)"),
+    # Extract replicate number after underscore
+    Replicate = str_extract( Sample_ID, "(?<=_)\\d+"),
+    # Convert month/year to a real date
+    Date = my(Month_year))
+
+# View the final dataset
+rerun_files
+
+
+
 
 ```
+
+
+
+#once the files are imported and we determine the standard deviation is acceptable we need to merge with the other data file and replace the old samples with the rerun sample results. 
+```{r}
+# Identify samples that were rerun
+rerun_samples <- rerun_files %>%
+  distinct(Sample_ID, Target_dye)
+
+# Remove original measurements for samples that were rerun
+data_all_updated <- data_all_clean %>%
+  anti_join(
+    rerun_samples,
+    by = c("Sample_ID", "Target_dye")
+  ) %>%
+  bind_rows(rerun_files)
+
+
+#Check to make sure replacement worked
+# Check the number of samples rerun
+rerun_samples %>%
+  count(Sample_ID)
+
+# Check that no original measurements remain for rerun samples
+remaining_original <- data_all_updated %>%
+  semi_join(
+    rerun_samples,
+    by = c("Sample_ID", "Target_dye")
+  )
+
+# Check for duplicate Sample_ID and Target_dye combinations
+duplicates <- data_all_updated %>%
+  count(Sample_ID, Target_dye) %>%
+  filter(n > 1)
+
+duplicates
+
+# Compare row counts
+nrow(data_all_clean)
+nrow(rerun_files)
+nrow(data_all_updated)
+
+#new master file
+write.csv(
+  data_all_updated,
+  "Master_files/qPCR_all_data_updated.csv",
+  row.names = FALSE
+)
+```
+
+#Rerun stats
+```{r}
+#Percentage of standard deviations >0.5 for qPCR Cq values
+high_cq_sd <- data_all_updated %>% filter(Cq_st_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
+high_cq_sd_list <- data_all_updated %>% filter(Cq_st_dev > 0.5) #creates list of which samples have high sd
+percentage_highsd <- (high_cq_sd/nrow(data_all_updated)) * 100 # determining percentage of samples have high standard deviation
+percentage_highsd #outputs percentage
+
+
+#Percentage of standard deviations >0.5 for qPCR technical replicate values
+high_sd <- data_all_updated %>% filter(St_dev > 0.5) %>% nrow() #creates number of rows that have sd # >0.5
+high_sd_list <- data_all_updated %>% filter(St_dev > 0.5) #creates list of which samples have high sd
+percentage_highsd <- (high_sd/nrow(data_all_updated)) * 100 # determining percentage of samples have high standard deviation
+percentage_highsd #outputs percentage
+
+#Identify which samples have a standard deviation > 0.5 for qPCR technical replicate values
+high_sd_list <- data_all_updated %>% filter(St_dev >0.05) %>% arrange(desc(St_dev))
+high_sd_list
+
+
+write.csv(
+  high_sd_list,
+  "Lab_Data_qPCR\\outputs/qPCR_highSD_list.csv",
+  row.names = FALSE
+)
+```
+
+#We will want to keep track of our rerun history 
+```{r}
+rerun_history <- rerun_files %>%
+  distinct(Sample_ID, Target_dye, File_Name) %>%
+  mutate(
+    Rerun_Date = Sys.Date(),
+    Data_Source = "Rerun"
+  )
+
+rerun_history
+
+write.csv(
+  rerun_history,
+  "Lab_Data_qPCR\\outputs/qPCR_rerun_history.csv",
+  row.names = FALSE
+)
+
+```
+
 
 ```{r}
 #Lets create means of our sample duplicates 
 
-data_summary <- data_all_clean %>%
+data_summary <- data_all_updated %>%
   dplyr::mutate(Concentration = as.numeric(Concentration)) %>%
   dplyr::group_by(Target_dye,Sample_ID, Site, Date) %>%
   dplyr::summarise(
