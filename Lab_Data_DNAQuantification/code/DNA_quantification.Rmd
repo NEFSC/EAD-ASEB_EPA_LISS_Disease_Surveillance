@@ -75,8 +75,8 @@ percentage_highsd <- (high_sd/nrow(qubit_summary)) * 100 # determining percentag
 percentage_highsd #outputs percentage
 
 #Coefficient of variance (CV) 
-high_cv <- qubit_summary %>% mutate(cv = sd/mean_concentration_ng.uL) #creates number of rows that have sd # >10
-high_cv <- high_cv %>% filter(cv > 0.1)
+high_cv <- qubit_summary %>% mutate(cv = sd/mean_concentration_ng.uL) #creates cv column
+high_cv <- high_cv %>% filter(cv > 0.1) %>% filter(mean_concentration_ng.uL>=30) #filtering >10% cv and DNA concentrations of <30
 #percentage_highcv <- (qubit_summary/nrow(high_cv)) * 100 # determining percentage of samples have high standard deviation
 high_cv <- high_cv[!grepl("blank|BLANK", high_cv$Sample_ID),]
 write.csv(high_cv, "Lab_Data_DNAQuantification//output\\reruns_high_cv.csv", row.names=FALSE)
