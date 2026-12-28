@@ -78,7 +78,8 @@ percentage_highsd #outputs percentage
 high_cv <- qubit_summary %>% mutate(cv = sd/mean_concentration_ng.uL) #creates number of rows that have sd # >10
 high_cv <- high_cv %>% filter(cv > 0.1)
 #percentage_highcv <- (qubit_summary/nrow(high_cv)) * 100 # determining percentage of samples have high standard deviation
-high_cv #outputs
+high_cv <- high_cv[!grepl("blank|BLANK", high_cv$Sample_ID),]
+write.csv(high_cv, "Lab_Data_DNAQuantification//output\\reruns_high_cv.csv", row.names=FALSE)
 
 #Samples with low concentrations (<20ng/ul)
 low_con <- qubit_summary %>% filter(mean_concentration_ng.uL < 20)%>%filter(!is.na(sd))
