@@ -14,8 +14,8 @@ Last updated:12/10/26 by Mariah kachmar
 #Set working directory
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
-#knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
+#knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
+knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
 #knitr::opts_knit$set(root.dir = 'C:/Users/sarina.dery/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') 
 ```
 
@@ -546,50 +546,50 @@ ggplot(data=MSX_prevalence_summary, aes(x=Date, y=prevalence_precentage, color=S
 ```{r}
 
 #Gold Star Beach
-MSX_prevalence_summary_GOLD <- MSX_prevalence_summary %>% filter(Site == "GOLD") %>% filter(Year == "2023")
+MSX_prevalence_summary_GOLD <- MSX_prevalence_summary %>% filter(Site == "GOLD") #%>% filter(Year == "2023")
 
 ggplot(data=MSX_prevalence_summary_GOLD, aes(x=Date, y=prevalence_precentage)) +
   geom_point()+  
   geom_line(aes(group = Site))+
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
-  labs(title="Prevalence of MSX infection (qPCR)", x ="Date", y = "MSX Prevalence %")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  labs(title="Prevalence of MSX infection (qPCR) - GOLD", x ="Date", y = "MSX Prevalence %")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
   theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "free", ncol=1)+ scale_x_date(
   date_breaks = "1 month",
   date_labels = "%b/%Y")#scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
 
-d_prevalence_summary_GOLD <- d_prevalence_summary %>% filter(Site == "GOLD") %>% filter(Year == "2023")
+d_prevalence_summary_GOLD <- d_prevalence_summary %>% filter(Site == "GOLD") #%>% filter(Year == "2023")
 
 ggplot(data=d_prevalence_summary_GOLD, aes(x=Date, y=prevalence_precentage)) +
   geom_point()+  
   geom_line(aes(group = Site))+
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
-  labs(title="Prevalence of Dermo infection (qPCR)", x ="Date", y = "Dermo Prevlaence %")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  labs(title="Prevalence of Dermo infection (qPCR) - GOLD", x ="Date", y = "Dermo Prevlaence %")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
   theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "free", ncol=1) + scale_x_date(
   date_breaks = "1 month",
   date_labels = "%b/%Y")#+ scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
 
-d_wp_summary_GOLD <- d_wp_summary %>% filter(Site == "GOLD") %>% filter(Year == "2023")
+d_wp_summary_GOLD <- d_wp_summary %>% filter(Site == "GOLD") #%>% filter(Year == "2023")
 d_qpcr_gold<-ggplot(data=d_wp_summary_GOLD, aes(x=Month, y=Weighted_prevalence, color=Site)) +
   geom_point()+  
   geom_line(aes(group = Site))+
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
-  labs(title="A) Dermo infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  labs(title="A) Dermo infection (qPCR) - GOLD", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
   theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "fixed", ncol=1,)+ scale_x_continuous(
   breaks = 1:12,
   labels = function(x) month.abb[x]) +
   scale_y_continuous(limits = c(0,5), breaks = seq(0,5, by = 1) )#scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
 
-msx_wp_summary_GOLD <- msx_wp_summary %>%filter(Site == "GOLD") %>% filter(Year == "2023")
+msx_wp_summary_GOLD <- msx_wp_summary %>%filter(Site == "GOLD") #%>% filter(Year == "2023")
 
 msx_qpcr_gold<- ggplot(data=msx_wp_summary_GOLD, aes(x=Month, y=Weighted_prevalence, color=Site)) +
   geom_point()+  
   geom_line(aes(group = Site))+
    theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))+
-  labs(title="B) MSX infection (qPCR)", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
+  labs(title="B) MSX infection (qPCR) - GOLD", x ="Date", y = "Weighted Prevalence Score")+ theme(axis.title.y = element_text(size = rel(1.3), angle =90), axis.title.x = element_text(size = rel(1.3), angle = 0))+
   theme(axis.text=element_text(size=12)) + facet_wrap(~ Year, scales = "fixed", ncol=1,)+ scale_x_continuous(
   breaks = 1:12,
   labels = function(x) month.abb[x]) + scale_y_continuous(limits = c(0,3), breaks = seq(0,3, by = 1)) #scale_x_continuous(breaks = c(1,2,3,4,5,6,7,8,9,10,11,12))
@@ -801,12 +801,14 @@ Histo_all <- read.csv("Master_files/histopathology_scoring_all_data.csv")
 #Merge MSX qPCR data
 
 histo_v_qpcr <- merge(Histo_all, MSX_mackin_scores, by = c("Sample_ID", "Site"))
-histo_v_qpcr <- histo_v_qpcr %>% select(Sample_ID, Site, haplo, mackin_score , Copies_ul_ng.ul)
+histo_v_qpcr <- histo_v_qpcr %>% select(Sample_ID, Site, haplo, mackin_score , Copies_ul_ng.ul) %>%rename(
+    Histo_haplo = haplo,
+    qPCR_haplo = mackin_score)
 histo_v_qpcr
 
-histo_v_qpcr$results = ifelse(histo_v_qpcr$mackin_score < histo_v_qpcr$haplo, 'FALSE',
-  ifelse(histo_v_qpcr$mackin_score > histo_v_qpcr$haplo, 'TRUE',
-  ifelse(histo_v_qpcr$mackin_score == histo_v_qpcr$haplo, 'TRUE', NA)))
+histo_v_qpcr$results = ifelse(histo_v_qpcr$qPCR_haplo < histo_v_qpcr$Histo_haplo, 'FALSE',
+  ifelse(histo_v_qpcr$qPCR_haplo > histo_v_qpcr$Histo_haplo, 'TRUE',
+  ifelse(histo_v_qpcr$qPCR_haplo == histo_v_qpcr$Histo_haplo, 'TRUE', NA)))
   
 histo_v_qpcr
 
@@ -826,8 +828,8 @@ write.csv(FALSE_histo_qpcr, "Lab_Data_qPCR\\outputs/qPCR_sample_rerun_list_MSX.c
 
 #non-parametric wilcoxon sum-rank test 
 # Test for significant differences between paired diagnostic methods
-wilcox_result <- wilcox.test(histo_v_qpcr$haplo, 
-                             histo_v_qpcr$mackin_score, 
+wilcox_result <- wilcox.test(histo_v_qpcr$Histo_haplo, 
+                             histo_v_qpcr$qPCR_haplo, 
                              paired = TRUE)
 
 print(wilcox_result)
@@ -840,8 +842,8 @@ library(dplyr)
 
 # 1. Reshape data to long format so each sample has two rows (one per method)
 long_data <- histo_v_qpcr %>%
-  select(Sample_ID, haplo, mackin_score) %>% # Replace sample_id with your actual unique identifier column
-  pivot_longer(cols = c(haplo, mackin_score), 
+  select(Sample_ID, Histo_haplo, qPCR_haplo) %>% # Replace sample_id with your actual unique identifier column
+  pivot_longer(cols = c(Histo_haplo, qPCR_haplo), 
                names_to = "Method", 
                values_to = "Score")
 
@@ -855,3 +857,60 @@ summary(method_model)
 #qPCR is reading significantly higher intensity scores than histology
 
 ```
+```{r}
+#Lets graph Histopathology vs qPCR
+#calculate weighted prevalence
+histo_v_qpcr_summary <- histo_v_qpcr %>%
+   mutate(
+    # First 4 characters = month/year
+    Month_year = str_sub(Sample_ID, 1, 4),
+    # Convert month/year to a real date
+    Date = my(Month_year))%>%
+  dplyr::group_by(Site, Date) %>%
+  dplyr::summarize(
+    mean_histo = mean(Histo_haplo, na.rm = TRUE),
+    mean_qpcr = mean(qPCR_haplo, na.rm = TRUE),
+    .groups = "drop"
+  )%>% mutate(year = year(as.Date(Date)))
+
+ggplot(data = histo_v_qpcr_summary, aes(x = as.Date(Date), color = Site),year = factor(year(Date)),
+      month_a = factor(
+        month(Date, label = TRUE, abbr = TRUE),
+        levels = month.abb
+      )) +
+  # Histopathology
+  geom_point(aes(y = mean_histo, shape = "Histo"),size = 2.8, na.rm = TRUE) +
+  geom_line(aes(y = mean_histo, group = Site, linetype = "Histo"),linewidth = 0.8, na.rm = TRUE) +
+  # qPCR 
+  geom_point(aes(y = mean_qpcr, shape = "qPCR"),size = 2.8, na.rm = TRUE) +
+  geom_line(aes(y = mean_qpcr, group = Site, linetype = "qPCR"),linewidth = 0.8, na.rm = TRUE) +
+  theme_classic(base_size= 13) +
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(angle = 0, vjust = 1, hjust = 0.5, color = "black"),
+    axis.text = element_text(size = 12),
+    axis.title.y = element_text(size = 12, angle = 90),
+    axis.title.x = element_text(size = 12, angle = 0),
+    plot.title = element_text(size = 17, face = "bold"),
+    plot.subtitle = element_text(size = 12),
+    legend.text = element_text(size = 11),
+    legend.position = "right") +
+  labs(
+    title = "Haplo Score by Diagnotistic Method",
+    subtitle= "Comparison of qPCR and Histopathology across sampling sites",
+    x = "Sample Date",
+    y = "Weighted Prevalence",
+    color = "Site",
+    shape = "Method",
+    linetype = "Method") +
+  #facet_wrap(~ Year, scales = "fixed", ncol = 1) +
+  scale_color_manual(values = c("ASHC" = "#0072B2","FENC" = "#D55E00","GOLD" = "#009E73"), name = "Site")+
+   scale_shape_manual(values = c("Histo" = 16, "qPCR" = 17),name = "Method") +
+  scale_linetype_manual(values = c("Histo" = "solid", "qPCR" = "dashed"),name = "Method")+
+  scale_y_continuous(limits = c(0,5), breaks= 0:5) + facet_wrap(~ year, scales = "free", ncol=1) + scale_x_date(
+  date_breaks = "1 month",
+  date_labels = "%b/%Y", 
+  expand = expansion(mult = c(0.02, 0.03)))
+```
+
