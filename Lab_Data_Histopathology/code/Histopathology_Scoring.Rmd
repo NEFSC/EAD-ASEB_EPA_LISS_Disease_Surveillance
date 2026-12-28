@@ -14,8 +14,8 @@ date read does not show up nor ciliates T/F for most sets
 #Set working directory
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
-#knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
+#knitr::opts_knit$set(root.dir = 'C:/Users/mariah.kachmar/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Mariah's
+knitr::opts_knit$set(root.dir = 'C:/Users/kyra.lenderman/documents/Github/EAD-ASEB_EPA_LISS_Disease_Surveillance') #Kyra's
 ```
 
 #run packages
@@ -332,9 +332,9 @@ ggplot(data=nematopsis_prevalence_summary, aes(x=Date_collected, y=prevalence_pr
 cil_prev_histo<-data_all%>% filter(!is.na('General ciliates1'))
 cil_prev_histo
 
-cil_prev_histo$cil_prevalent = ifelse(cil_prev_histo$'General ciliates1' == 0, '0',
-  ifelse(cil_prev_histo$'General ciliates1' > 0, '1', NA))
-  
+cil_prev_histo$cil_prevalent = ifelse(cil_prev_histo$General_ciliates1 == 0, '0',
+  ifelse(cil_prev_histo$General_ciliates1 > 0, '1', NA))
+
 cil_prev_histo
 
 # YEARLY PREVALENCE %
