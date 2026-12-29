@@ -366,14 +366,14 @@ ASHC_Distribution_Live<-height_ASHC_Live %>%
   dplyr::filter(Year == "2026" ) %>%
   ggplot(aes(x= Height)) +
   geom_histogram()+  #scale_fill_manual(values=c("forestgreen","orange", "purple"))+
-  theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())+ 
+  theme_bw() +  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(), axis.title = element_text(size = 20), axis.text = element_text(size = 15), strip.text = element_text(size = 16))+ 
   #theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))+
   labs(title="Ash Creek Height Live Oysters ", x ="Height (mm)")+ scale_x_continuous(limits= c(0,205), breaks = seq(0,200, by =10) )+
   scale_y_continuous(limits = c(0,150), breaks = seq(0,150, by = 5))+
  facet_wrap(~ factor(Season, levels = c("Spring", "Fall")) + Year, scales = "free",  nrow=2)
 ASHC_Distribution_Live
 
-pdf(paste0(path = "Field_Data_Biological/Output/ASHC_Distribution_Live.pdf"), height = 6, width = 15)
+pdf(paste0(path = "Field_Data_Biological/Output/ASHC_Distribution_Live.pdf"), height = 15, width = 15)
 print(ASHC_Distribution_Live)
 dev.off()
 
