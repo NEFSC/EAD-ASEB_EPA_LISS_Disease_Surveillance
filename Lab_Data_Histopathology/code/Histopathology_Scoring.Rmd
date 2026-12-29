@@ -4,12 +4,12 @@ author: "Kyra Lenderman"
 date: "2025-10-23"
 output: html_document
 ---
-Updated last on 12/3/2026 by M. Kachmar
+Updated last on 12/29/2026 by K. Lenderman
 
 
 note:
 date read does not show up nor ciliates T/F for most sets
-
+updated data sheets with final scores
 
 #Set working directory
 ```{r setup, include=FALSE}
@@ -41,7 +41,7 @@ data_all <- list.files(path = "Lab_Data_Histopathology/raw_data",               
   pattern = "*.csv", full.names = TRUE) %>% 
   lapply(read_csv) %>%                              # Store all files in list
   bind_rows %>%                                       # Combine data sets into one data set 
-  rename(pmarinus = "P. marinus1", haplo = "Haplosporidium1")
+  rename(pmarinus = "P. marinus_final", haplo = "Haplosporidium_final")
 data_all                                            # Print data to RStudio console
 
 as.data.frame(data_all)                            # Convert tibble to data.frame
@@ -65,7 +65,7 @@ write.csv(data_all, "Master_files\\histopathology_scoring_all_data.csv", row.nam
 # st_score_final <- data_all %>%
 #  dplyr::mutate(P.marinus = recode(P.marinus,"0.0"="Negative", "0.5" = "Rare", "1.0" = "Light", "2.0"= "Light-Moderate", "3.0"= "Moderate", "4.0"= "Moderate - Heavy","5.0"="Heavy")) %>% dplyr::mutate(Haplosporidium = recode(Haplosporidium, "0"="Negative", "1"="Rare", "2"="Light", "3"="Moderate", "4"="Heavy"))
 
-st_pmarinus_score_final <- data_all%>%summarySE(, measurevar="pmarinus", groupvars=c("Site", "Date_collected"))%>% rename(p.marinus_sd = sd, p.marinus_se=se, p.marinus_ci=ci, p.marinus_mean="pmarinus")
+st_pmarinus_score_final <- data_all%>% filter(!is.na(pmarinus)) %>%summarySE(, measurevar="pmarinus", groupvars=c("Site", "Date_collected"))%>% rename(p.marinus_sd = sd, p.marinus_se=se, p.marinus_ci=ci, p.marinus_mean="pmarinus")
 st_pmarinus_score_final
 
 st_haplo_score_final <- data_all %>% filter(!is.na(haplo)) %>% summarySE(, measurevar="haplo", groupvars=c("Site", "Date_collected"))%>% rename(haplo_sd = sd, haplo_se=se, haplo_ci=ci, haplo_mean = haplo)
