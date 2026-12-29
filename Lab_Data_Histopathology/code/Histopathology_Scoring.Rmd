@@ -10,6 +10,7 @@ Updated last on 12/29/2026 by K. Lenderman
 note:
 date read does not show up nor ciliates T/F for most sets
 updated data sheets with final scores
+added accuracy calculations
 
 #Set working directory
 ```{r setup, include=FALSE}
@@ -58,6 +59,49 @@ write.csv(data_all, "Master_files\\histopathology_scoring_all_data.csv", row.nam
 
 
 # Accuracy Output ####CHECK IF DATA ACCURACY IS NEEDED####
+```{r}
+data_all$pmarinus_results = ifelse(data_all$'P. marinus1' < data_all$'P. marinus2', 'FALSE',
+  ifelse(data_all$'P. marinus1' > data_all$'P. marinus2', 'FALSE',
+  ifelse(data_all$'P. marinus1' == data_all$'P. marinus2', 'TRUE', NA)))
+
+data_all$haplo_results = ifelse(data_all$'Haplosporidium1' < data_all$'Haplosporidium2', 'FALSE',
+  ifelse(data_all$'Haplosporidium1' > data_all$'Haplosporidium2', 'FALSE',
+  ifelse(data_all$'Haplosporidium1' == data_all$'Haplosporidium2', 'TRUE', NA)))
+  
+data_all
+
+Data_Accuracy = data.frame(data_all$Sample_ID,data_all$Date_collected, data_all$Site, data_all$'P. marinus1', data_all$'P. marinus2', data_all$Haplosporidium1, data_all$Haplosporidium2, data_all$pmarinus_results, data_all$haplo_results)
+
+Data_Accuracy <- na.omit(Data_Accuracy)
+Data_Accuracy
+
+#count TRUE values in vector
+x <- Data_Accuracy %>% 
+  dplyr::group_by(data_all.Site, data_all.Date_collected, data_all.pmarinus_results) %>% 
+  dplyr::summarise(count = n())
+x2 <- x %>% 
+  dplyr::group_by()
+x
+T <- nrow(Data_Accuracy %>% filter(data_all.pmarinus_results == 'TRUE'))
+F <- nrow(Data_Accuracy %>% filter(data_all.pmarinus_results == 'FALSE'))
+
+Pmarinus_Accuracy <- T/(T+F)
+Pmarinus_Accuracy
+
+x <- Data_Accuracy %>% 
+  dplyr::group_by(data_all.Site, data_all.Date_collected, data_all.haplo_results) %>% 
+  dplyr::summarise(count = n())
+x2 <- x %>% 
+  dplyr::group_by()
+x
+T <- nrow(Data_Accuracy %>% filter(data_all.haplo_results == 'TRUE'))
+F <- nrow(Data_Accuracy %>% filter(data_all.haplo_results == 'FALSE'))
+
+Haplo_Accuracy <- T/(T+F)
+Haplo_Accuracy
+
+write.csv(Data_Accuracy, "Lab_Data_Histopathology\\output\\Accuracy_histopath_data.csv", row.names=FALSE)
+```
 
 
 #Data summary and completeness checks
